@@ -1,0 +1,26 @@
+#include<stdio.h>
+int main()
+{
+	int n, k;
+	scanf("%d %d", &n, &k);
+	int a[1005];
+	for (int i = 0;i < n;i++)
+	{
+		scanf("%d", &a[i]);
+	}
+	int cnt = 0;
+	int weight = 0;
+	for (int i = 0;i < n;i++)
+	{
+		weight += a[i];
+		if (weight >= k)
+		{
+			weight = 0;
+			cnt++;
+		}
+		else if (i == n - 1)
+			cnt++;
+	}
+	printf("%d", cnt);
+	return 0;
+}
